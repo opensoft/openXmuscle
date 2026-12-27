@@ -9,6 +9,23 @@ Scaffolded from [opensoft/openRepoShape](https://github.com/opensoft/openRepoSha
 at `472b3914883bd11bbff3a3ff3efa3125e36191e8`. Elected by Brett Heap on 2026-12-27, against
 `openxFactory docs/project-repo-schema.md`.
 
+## The Foundry
+
+This assembly selects the managed execution platform at
+[`components/openXfoundry`](components/openXfoundry). The Foundry is a
+separate project with its own specification, code and release history.
+xMuscle can also describe work performed by independently operated engines.
+
+Run `python3 -B scripts/validate-foundry.py` after a recursive checkout.
+It verifies the dependency using this checkout even if another copy exists
+nearby. If a mount is missing, run `git submodule update --init --recursive`.
+
+To adopt a release, review the Foundry assembly first. Change its gitlink,
+commit and tree digest in [the consumption pin](contracts/openxfoundry-pin.yaml)
+together. Run both the dependency check and `make validate`. Restore the
+previous selection by reverting the whole change and updating submodules
+recursively. Pinning does not start workers or authorize execution.
+
 ## Get started
 
 ```sh

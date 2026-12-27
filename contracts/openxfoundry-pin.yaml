@@ -30,7 +30,8 @@ kind: pinned_contract_manifest
 pin_role: neutral-product
 product: "openXfoundry"
 source_repository: opensoft/openXfoundry
-materialization: referenced
+materialization: submodule
+submodule_path: components/openXfoundry
 
 commit: "819830ec078a9e82966d4430559a3007dcbfc9f0"
 revision_kind: commit
@@ -47,4 +48,4 @@ digests:
 digest_source: local-clone
 
 declared_in: project.yaml
-verify_pin: scripts/validate-manifest.py
+verify_pin: scripts/validate-foundry.py
