@@ -29,3 +29,5 @@ jobs:
           python -m pip install --only-binary=:all: --require-hashes -r requirements.txt
           PYTHONPATH=src python -B -m openxfoundry --all --compare
           PYTHONPATH=src python -B -m openxfoundry --input src/openxfoundry/data/cases/C05/permit.input.json --compare
+      - name: Exercise both xMuscle engines and every selected Foundry scenario
+        run: python -I -B code/integration.py -v
