@@ -20,6 +20,21 @@ Run `python3 -B scripts/validate-foundry.py` after a recursive checkout.
 It verifies the dependency using this checkout even if another copy exists
 nearby. If a mount is missing, run `git submodule update --init --recursive`.
 
+The selected [Foundry](components/openXfoundry/README.md) evaluates synthetic
+attempts offline. To exercise the mounted code after validation, run the
+following in a Python 3.12 virtual environment with Node.js 22 available.
+
+```sh
+(
+  cd components/openXfoundry/code
+  python -m pip install --only-binary=:all: --require-hashes -r requirements.txt
+  PYTHONPATH=src python -B -m openxfoundry --all --compare
+)
+```
+
+Both readers must agree with the expected observations for 90 variants
+and 144 steps. Independently operated engines keep their existing paths.
+
 To adopt a release, review the Foundry assembly first. Change its gitlink,
 commit and tree digest in [the consumption pin](contracts/openxfoundry-pin.yaml)
 together. Run both the dependency check and `make validate`. Restore the

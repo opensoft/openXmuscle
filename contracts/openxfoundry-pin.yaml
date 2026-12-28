@@ -33,13 +33,13 @@ source_repository: opensoft/openXfoundry
 materialization: submodule
 submodule_path: components/openXfoundry
 
-commit: "819830ec078a9e82966d4430559a3007dcbfc9f0"
+commit: "d2c8c89ae9c09021daf66212364be8c1a1afc05d"
 revision_kind: commit
 
 digest_algorithm: sha256
 digest_definition: sorted-ls-tree-r-v1
 digests:
-  tree_sha256: "478ba93f1eb4864bb0992c9888a930d2a98f13cbe8bada1b15d2faaeae104a43"
+  tree_sha256: "8f152e30d408839aba5b73ef4b245d43e6e71ae50498e0766f4435eade3b181c"
 
 # How the digest above was read, so a later reader knows whether it came from
 # a clone on the machine that wrote this file (`local-clone`) or from the
