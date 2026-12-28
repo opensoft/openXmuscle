@@ -9,6 +9,34 @@ Scaffolded from [opensoft/openRepoShape](https://github.com/opensoft/openRepoSha
 at `472b3914883bd11bbff3a3ff3efa3125e36191e8`. Elected by Brett Heap on 2026-12-27, against
 `openxFactory docs/project-repo-schema.md`.
 
+## Run a worker simulation
+
+The same worker recovery check runs on a Foundry-managed attempt or
+through the independent provider simulation. These are isolated local
+tests. Neither route performs a live operation or authorizes a worker.
+
+From the recursive checkout with Python 3.12 in a fresh virtual environment
+and Node.js 22 on PATH, run
+
+```sh
+python -B scripts/validate-foundry.py
+python -m pip install --only-binary=:all: --require-hashes -r components/openXfoundry/code/requirements.txt
+python -I -B code/run.py --engine independent --scenario duplicate
+python -I -B code/run.py --engine foundry --scenario R12/transfer
+python -I -B code/run.py --engine foundry --scenario R11/recheck
+python -I -B code/integration.py -v
+```
+
+The first two reports show one execution with identical worker decisions
+across 43 cases. In the third, authority is revoked before delivery and
+no work runs. A missing or inconsistent Foundry fails closed. The
+independent engine requires only Python and the code leg.
+
+Read the [scenario and CLI guide](code/README.md) and
+[acceptance criteria](spec/specs/001-execution-capabilities/spec.md).
+The public reference retains the tables, fixtures and policy. This
+assembly selects the implementation without changing the Foundry pin.
+
 ## The Foundry
 
 This assembly selects the managed execution platform at
